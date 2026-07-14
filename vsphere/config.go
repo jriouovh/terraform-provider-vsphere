@@ -499,6 +499,7 @@ func (c *Config) SavedVimSessionOrNew(u *url.URL) (*govmomi.Client, error) {
 		}
 		log.Println("[DEBUG] SOAP API session creation successful")
 	}
+	client.RoundTripper = viapi.RetryReadsOnEOF(client.RoundTripper)
 	return client, nil
 }
 
